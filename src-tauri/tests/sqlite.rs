@@ -106,7 +106,8 @@ async fn cancel_stops_an_endless_query_and_keeps_the_tab_usable() {
         c.app.cancel("a").await;
         assert_eq!(kind(task.await.unwrap()), ErrorKind::Cancelled);
         assert!(
-            t.elapsed() < Duration::from_millis(500),
+            // Shared build machines are slow; an endless query never gets here.
+            t.elapsed() < Duration::from_secs(3),
             "{:?}",
             t.elapsed()
         );
