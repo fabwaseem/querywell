@@ -1,0 +1,343 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Copyright (C) 2026 Waseem Anjum */
+
+.datagrid {
+  position: relative;
+  overflow: auto;
+  background: var(--sheet);
+  font: 400 12.5px / 23px var(--mono);
+  font-feature-settings: "zero";
+  contain: strict;
+}
+.datagrid:focus-visible {
+  outline: none;
+}
+.grid-head {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  height: 30px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line-strong);
+  font: 500 12px / 29px var(--ui);
+  /* The shorthand above resets the width. */
+  font-stretch: 88%;
+}
+.grid-corner,
+.grid-number {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--surface);
+  border-right: 1px solid var(--line-strong);
+  color: var(--faint);
+  text-align: right;
+  padding: 0 8px;
+}
+.grid-corner {
+  height: 29px;
+}
+.grid-number {
+  height: 24px;
+  font-size: 11px;
+  border-bottom: 1px solid var(--line);
+}
+.grid-number[data-on="true"] {
+  color: var(--ink);
+  background: var(--hover);
+}
+.grid-title {
+  position: absolute;
+  top: 0;
+  height: 29px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 8px;
+  border-right: 1px solid var(--line);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.grid-title:hover {
+  background: var(--hover);
+}
+.grid-title[data-on="true"] {
+  box-shadow: inset 0 -2px var(--focus);
+}
+.grid-resize {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 6px;
+  height: 100%;
+  cursor: col-resize;
+}
+.grid-resize:hover {
+  background: var(--line-strong);
+}
+.grid-row {
+  position: absolute;
+  left: 0;
+  height: 24px;
+}
+.grid-cell {
+  position: absolute;
+  top: 0;
+  height: 24px;
+  padding: 0 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.grid-cell[data-kind="int"],
+.grid-cell[data-kind="real"],
+.grid-cell[data-kind="decimal"] {
+  text-align: right;
+  color: var(--type-number);
+}
+.grid-cell[data-kind="date"],
+.grid-cell[data-kind="time"],
+.grid-cell[data-kind="datetime"] {
+  color: var(--type-date);
+}
+.grid-cell[data-kind="bool"] {
+  color: var(--type-bool);
+}
+.grid-cell[data-kind="json"] {
+  color: var(--type-json);
+}
+.grid-cell[data-kind="uuid"],
+.grid-cell[data-kind="binary"],
+.grid-cell[data-kind="other"] {
+  color: var(--type-other);
+}
+.grid-cell[data-kind="null"] {
+  color: var(--faint);
+  font-style: italic;
+}
+.grid-cell[data-on="true"] {
+  background: var(--select);
+}
+.grid-cell[data-edit="changed"] {
+  background: var(--warn-wash);
+  box-shadow: inset 2px 0 var(--warn);
+}
+/* The quiet grey of NULL and defaults is too faint on a coloured cell. */
+.grid-cell[data-edit="changed"],
+.grid-row[data-edit] .grid-cell {
+  --faint: var(--muted);
+}
+.grid-row[data-edit="new"] .grid-cell {
+  background: var(--good-wash);
+}
+.grid-row[data-edit="deleted"] .grid-cell {
+  background: var(--danger-wash);
+  text-decoration: line-through;
+  text-decoration-color: var(--danger);
+}
+.grid-cell[data-on="true"][data-edit="changed"],
+.grid-row[data-edit] .grid-cell[data-on="true"] {
+  background: var(--select-strong);
+}
+.grid-cell[data-active="true"] {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+  z-index: 1;
+}
+.datagrid:not(:focus-within) .grid-cell[data-active="true"] {
+  outline: 1px solid var(--faint);
+  outline-offset: -1px;
+}
+.grid-input {
+  position: absolute;
+  z-index: 4;
+  height: 24px;
+  min-width: 120px;
+  padding: 0 7px;
+  font: inherit;
+  background: var(--sheet);
+  color: var(--ink);
+  border: 1px solid var(--focus);
+  user-select: text;
+  outline: 2px solid var(--focus);
+  outline-offset: 0;
+}
+
+.cm-editor {
+  height: 100%;
+  background: var(--sheet);
+  color: var(--ink);
+  font-size: var(--editor-size, 13px);
+}
+.cm-editor.cm-focused {
+  outline: none;
+}
+.cm-editor .cm-scroller {
+  font-family: var(--mono);
+  font-feature-settings: "zero";
+  line-height: 1.6;
+}
+.cm-editor .cm-content {
+  caret-color: var(--ink);
+  user-select: text;
+  cursor: text;
+}
+.cm-editor .cm-gutters {
+  background: var(--surface);
+  color: var(--faint);
+  border-right: 1px solid var(--line);
+}
+.cm-editor .cm-lineNumbers .cm-gutterElement {
+  min-width: 34px;
+  padding: 0 9px 0 6px;
+}
+.cm-editor .cm-activeLine {
+  background: color-mix(in srgb, var(--select) 45%, transparent);
+}
+.cm-editor .cm-activeLineGutter {
+  background: var(--hover);
+  color: var(--ink);
+}
+.cm-editor .cm-cursor {
+  border-left: 2px solid var(--ink);
+}
+.cm-editor .cm-selectionBackground,
+.cm-editor.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground {
+  background: var(--select-strong);
+}
+.cm-editor .cm-matchingBracket {
+  background: var(--select-strong);
+  outline: 1px solid var(--line-strong);
+}
+.cm-editor .cm-sql-error {
+  text-decoration: underline wavy var(--danger);
+  text-decoration-skip-ink: none;
+  text-underline-offset: 3px;
+  background: var(--danger-wash);
+}
+.cm-editor .cm-tooltip {
+  background: var(--raised);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.cm-editor .cm-tooltip.cm-tooltip-autocomplete > ul {
+  font-family: var(--mono);
+  font-size: 12px;
+  max-height: 264px;
+  min-width: 300px;
+  max-width: min(640px, 80vw);
+}
+.cm-editor .cm-tooltip-autocomplete ul li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 24px;
+  padding: 0 10px 0 6px;
+}
+.cm-editor .cm-tooltip-autocomplete ul li[aria-selected] {
+  background: var(--select-strong);
+  color: var(--ink);
+}
+.cm-editor .cm-tooltip-autocomplete ul li[aria-selected] .cm-completionDetail {
+  color: var(--ink);
+}
+.cm-editor .cm-completionLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cm-editor .cm-completionMatchedText {
+  text-decoration: none;
+  font-weight: 600;
+}
+.cm-editor .cm-completionDetail {
+  margin-left: auto;
+  padding-left: 16px;
+  color: var(--muted);
+  font-family: var(--ui);
+  font-style: normal;
+  white-space: nowrap;
+}
+/* One letter names the kind: column, table, view, function, keyword, join, snippet. */
+.cm-editor .cm-completionIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  color: var(--muted);
+  font-family: var(--ui);
+  font-size: 10px;
+  font-weight: 600;
+  opacity: 1;
+}
+.cm-editor .cm-completionIcon::after {
+  content: "K";
+}
+.cm-editor .cm-completionIcon-property::after {
+  content: "C";
+}
+.cm-editor .cm-completionIcon-class::after {
+  content: "T";
+}
+.cm-editor .cm-completionIcon-interface::after {
+  content: "V";
+}
+.cm-editor .cm-completionIcon-function::after {
+  content: "F";
+}
+.cm-editor .cm-completionIcon-keyword-join::after {
+  content: "J";
+}
+.cm-editor .cm-completionIcon-namespace::after {
+  content: "S";
+}
+.cm-editor .cm-completionIcon-text::after {
+  content: "≡";
+}
+.cm-editor .cm-panels {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
+.cm-editor .cm-panel.cm-search {
+  font: 500 12px var(--ui);
+  font-stretch: 88%;
+  padding: 6px 30px 6px 8px;
+}
+.cm-editor .cm-textfield,
+.cm-editor .cm-button {
+  height: 24px;
+  font: 400 12px var(--mono);
+  background: var(--sheet);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background-image: none;
+}
+.cm-editor .cm-button {
+  font: 500 12px var(--ui);
+  font-stretch: 88%;
+}
+.cm-editor .cm-searchMatch {
+  background: var(--warn-wash);
+  outline: 1px solid color-mix(in srgb, var(--warn) 60%, transparent);
+}
+.cm-editor .cm-searchMatch-selected {
+  background: var(--select-strong);
+}
+.cm-editor .cm-placeholder {
+  color: var(--faint);
+}
+.code-block {
+  font: 400 12.5px / 1.6 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

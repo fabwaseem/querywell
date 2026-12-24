@@ -1,0 +1,456 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Copyright (C) 2026 Waseem Anjum */
+
+@import "tailwindcss";
+@import "@fontsource-variable/ibm-plex-sans/wdth.css";
+@import "@fontsource/commit-mono/400.css";
+@import "@fontsource/commit-mono/600.css";
+@import "./tokens.css";
+@import "./grid.css";
+
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-sheet: var(--sheet);
+  --color-raised: var(--raised);
+  --color-hover: var(--hover);
+  --color-line: var(--line);
+  --color-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-danger: var(--danger);
+  --color-warn: var(--warn);
+  --color-good: var(--good);
+  --color-conn: var(--conn);
+  --font-ui: var(--ui);
+  --font-mono: var(--mono);
+  --text-11: 11px;
+  --text-12: 12px;
+  --text-13: 13px;
+  --text-15: 15px;
+  --text-20: 20px;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+    user-select: none;
+    cursor: default;
+  }
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font: 450 13px / 1.4 var(--ui);
+    font-stretch: 88%;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+  }
+  * {
+    border-color: var(--line);
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+  :focus {
+    outline: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -1px;
+  }
+  ::selection {
+    background: var(--select-strong);
+  }
+  ::placeholder {
+    color: var(--faint);
+    opacity: 1;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 600;
+    letter-spacing: -0.005em;
+  }
+  .selectable,
+  .selectable * {
+    user-select: text;
+    cursor: text;
+  }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 10px;
+    border: 1px solid var(--line-strong);
+    border-radius: 2px;
+    background: var(--sheet);
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .btn:hover:not(:disabled) {
+    background: var(--hover);
+  }
+  .btn:active:not(:disabled) {
+    background: var(--line);
+  }
+  .btn:disabled {
+    color: var(--faint);
+    opacity: 0.65;
+  }
+  .btn svg {
+    flex: none;
+  }
+  .btn-primary {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--ground);
+    font-weight: 600;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--ink) 86%, var(--ground));
+  }
+  .btn-primary:active:not(:disabled) {
+    background: color-mix(in srgb, var(--ink) 74%, var(--ground));
+  }
+  .btn-danger {
+    border-color: var(--danger);
+    color: var(--danger);
+    background: var(--danger-wash);
+  }
+  .btn-plain {
+    border-color: transparent;
+    background: transparent;
+    color: var(--muted);
+    padding: 0 8px;
+  }
+  .btn-plain:hover:not(:disabled) {
+    color: var(--ink);
+  }
+  .btn-plain[aria-pressed="true"],
+  .btn-plain[data-popup-open] {
+    background: var(--hover);
+    color: var(--ink);
+  }
+  .btn-icon {
+    flex-shrink: 0;
+    width: 28px;
+    padding: 0;
+  }
+  .field {
+    height: 28px;
+    width: 100%;
+    min-width: 0;
+    padding: 0 8px;
+    border: 1px solid var(--line-strong);
+    border-radius: 2px;
+    background: var(--sheet);
+    color: var(--ink);
+    user-select: text;
+  }
+  textarea.field {
+    height: auto;
+    padding: 6px 8px;
+    resize: none;
+    line-height: 1.5;
+  }
+  .field:focus-visible {
+    outline-offset: -1px;
+  }
+  .field:disabled {
+    color: var(--faint);
+    background: var(--surface);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--danger);
+  }
+  select.field {
+    appearance: none;
+    padding-right: 22px;
+    background-image:
+      linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+      linear-gradient(-45deg, transparent 50%, var(--muted) 50%);
+    background-size: 5px 5px;
+    background-position:
+      right 13px center,
+      right 8px center;
+    background-repeat: no-repeat;
+  }
+  select.field option {
+    background: var(--raised);
+    color: var(--ink);
+  }
+  .popup {
+    background: var(--raised);
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+    box-shadow: var(--shadow);
+    transform-origin: var(--transform-origin);
+    transition:
+      opacity 120ms var(--ease),
+      transform 120ms var(--ease);
+  }
+  .popup[data-starting-style],
+  .popup[data-ending-style] {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  .popup[data-instant] {
+    transition: none;
+  }
+  .menu {
+    padding: 4px;
+    min-width: 200px;
+    outline: none;
+  }
+  .menu-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 26px;
+    padding: 0 8px;
+    border-radius: 2px;
+    outline: none;
+  }
+  .menu-item[data-highlighted],
+  .menu-item[data-popup-open] {
+    background: var(--hover);
+  }
+  .menu-item[data-disabled] {
+    color: var(--faint);
+    opacity: 0.6;
+  }
+  .menu-rule {
+    height: 1px;
+    margin: 4px;
+    background: var(--line);
+  }
+  .kbd {
+    font: 400 11px / 1 var(--mono);
+    color: var(--faint);
+    margin-left: auto;
+    padding-left: 16px;
+  }
+  .scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: var(--scrim);
+    transition: opacity 160ms var(--ease);
+  }
+  .dialog {
+    position: fixed;
+    z-index: 41;
+    left: 50%;
+    top: 50%;
+    display: flex;
+    flex-direction: column;
+    max-width: calc(100vw - 48px);
+    max-height: calc(100vh - 72px);
+    transform: translate(-50%, -50%);
+    background: var(--raised);
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+    box-shadow: var(--shadow);
+    transition:
+      opacity 160ms var(--ease),
+      transform 160ms var(--ease);
+  }
+  .dialog[data-starting-style],
+  .dialog[data-ending-style] {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 6px));
+  }
+  .scrim[data-starting-style],
+  .scrim[data-ending-style] {
+    opacity: 0;
+  }
+  .tip {
+    padding: 3px 8px;
+    font-size: 12px;
+    z-index: 60;
+  }
+  .notice {
+    display: flex;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1px solid var(--line-strong);
+    border-radius: 2px;
+  }
+  .notice-danger {
+    border-color: color-mix(in srgb, var(--danger) 55%, transparent);
+    background: var(--danger-wash);
+  }
+  .notice-warn {
+    border-color: color-mix(in srgb, var(--warn) 50%, transparent);
+    background: var(--warn-wash);
+  }
+  .tree-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    height: 24px;
+    width: 100%;
+    padding-right: 8px;
+    text-align: left;
+    white-space: nowrap;
+  }
+  /* Faint text is too faint on a selected background, so it steps up there. */
+  [aria-selected="true"] {
+    --faint: var(--muted);
+    --color-faint: var(--muted);
+  }
+  .tree-row:hover {
+    background: var(--hover);
+  }
+  .tree-row[aria-selected="true"] {
+    background: var(--select);
+  }
+  .tree:focus-visible {
+    outline-offset: -2px;
+  }
+  .plain-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  .plain-table th {
+    position: sticky;
+    top: 0;
+    background: var(--surface);
+    color: var(--muted);
+    font-weight: 500;
+    text-align: left;
+    white-space: nowrap;
+  }
+  .plain-table th,
+  .plain-table td {
+    height: 26px;
+    padding: 0 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .plain-table td {
+    font-family: var(--mono);
+  }
+  .hatch {
+    background-image: repeating-linear-gradient(-45deg, rgb(0 0 0 / 0.2) 0 4px, transparent 4px 9px);
+  }
+  .spin {
+    animation: spin 0.9s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  .spin {
+    animation: none;
+  }
+}
+
+.cm-editor .cm-panel.cm-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 32px 6px 8px;
+  font: inherit;
+}
+.cm-editor .cm-panel.cm-search br {
+  flex-basis: 100%;
+  height: 0;
+  content: "";
+}
+.cm-editor .cm-panel.cm-search :is(input, button, label) {
+  margin: 0;
+  font-size: 12px;
+}
+.cm-editor .cm-panel.cm-search label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 6px;
+  color: var(--muted);
+}
+.cm-editor .cm-panel.cm-search label::first-letter,
+.cm-editor .cm-panel.cm-search button::first-letter {
+  text-transform: uppercase;
+}
+.cm-editor .cm-panel.cm-search [name="close"] {
+  top: 6px;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+  font-size: 16px;
+  color: var(--muted);
+}
+
+/* Tables that are not linked to the picked one step back, but stay readable. */
+.apart {
+  border-style: dashed;
+  border-color: var(--line);
+  background: transparent;
+}
+.apart * {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* Windows contrast themes drop backgrounds and shadows, so state needs a line or a system colour. */
+@media (forced-colors: active) {
+  .btn-primary,
+  label:has(> input[type="radio"]:checked) {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  [role="tab"][aria-selected="true"],
+  .tree-row[aria-selected="true"],
+  [role="option"][aria-selected="true"],
+  .cm-editor .cm-tooltip-autocomplete ul li[aria-selected] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  .grid-cell[data-on="true"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  .grid-cell[data-active="true"] {
+    outline: 2px solid ButtonText;
+  }
+  .grid-cell[data-edit="changed"] {
+    outline: 1px dashed Highlight;
+    outline-offset: -2px;
+  }
+  .hatch,
+  .bg-conn {
+    forced-color-adjust: none;
+  }
+  .btn:disabled {
+    color: GrayText;
+    border-color: GrayText;
+  }
+}

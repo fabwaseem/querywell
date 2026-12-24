@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- A result grid cut by the coloured connection spine; one cell is selected. -->
+  <rect x="64" y="64" width="896" height="896" rx="168" fill="#0b1017"/>
+  <path d="M232 64h72v896h-72A168 168 0 0 1 64 792V232A168 168 0 0 1 232 64z" fill="#f0a33a"/>
+  <g fill="none" stroke="#3a4a5e" stroke-width="20">
+    <path d="M304 288h656M304 512h656M304 736h656M632 64v896"/>
+  </g>
+  <rect x="642" y="522" width="318" height="204" fill="#e9eff6"/>
+  <g fill="#8fa1b5">
+    <rect x="368" y="160" width="190" height="40" rx="4"/>
+    <rect x="368" y="380" width="130" height="40" rx="4"/>
+    <rect x="368" y="604" width="190" height="40" rx="4"/>
+    <rect x="368" y="828" width="96" height="40" rx="4"/>
+    <rect x="696" y="160" width="140" height="40" rx="4"/>
+    <rect x="696" y="380" width="190" height="40" rx="4"/>
+    <rect x="696" y="828" width="150" height="40" rx="4"/>
+  </g>
+  <rect x="696" y="604" width="150" height="40" rx="4" fill="#0b1017"/>
+</svg>

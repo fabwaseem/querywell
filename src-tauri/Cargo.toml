@@ -1,0 +1,69 @@
+[package]
+name = "querywell"
+version = "0.1.0"
+description = "A fast, exact database client"
+authors = ["Waseem Anjum"]
+license = "AGPL-3.0-only"
+homepage = "https://fabwaseem.com/"
+repository = "https://github.com/fabwaseem/querywell"
+publish = false
+edition = "2024"
+rust-version = "1.94.1"
+
+[lib]
+name = "querywell_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.8.1", features = [] }
+
+[dependencies]
+tauri = { version = "2.13.1", features = [] }
+tauri-plugin-dialog = "2.9.0"
+tauri-plugin-opener = "2.7.3"
+tauri-plugin-single-instance = "2.5.5"
+tauri-plugin-window-state = "2.5.1"
+tokio = { version = "1.55", features = ["rt-multi-thread", "macros", "net", "io-util", "time", "sync", "fs"] }
+tokio-util = { version = "0.7.20", features = ["compat"] }
+futures-util = "0.3.34"
+async-trait = "0.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["raw_value", "preserve_order"] }
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+rusqlite = { version = "0.44.0", features = ["bundled", "column_decltype", "fallible_uint"] }
+tokio-postgres = "0.7.19"
+tokio-postgres-rustls = { version = "0.14.0", features = ["ring"] }
+mysql_async = { version = "0.37.1", default-features = false, features = ["default-rustls-ring"] }
+tiberius = { version = "0.13.0", default-features = false, features = ["tds80", "winauth", "native-tls"] }
+russh = { version = "0.67.1", default-features = false, features = ["flate2", "ring", "rsa", "cipher-aes-cbc", "cipher-aes-ctr", "cipher-aes-gcm", "kex-dh", "kex-ecdh", "kex-mlkem", "key-ecdsa", "key-encryption", "hash-sha1"] }
+ring = "0.17.14"
+rustls = { version = "0.23.49", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+rustls-native-certs = "0.8.5"
+keyring = "4.2.0"
+base64 = "0.23.1"
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls-no-provider", "json", "http2", "charset", "system-proxy"] }
+tempfile = "3.27.0"
+uuid = { version = "1.30.0", features = ["v4"] }
+zeroize = "1.9.2"
+anthropic = { version = "0.5.0", default-features = false, features = ["rustls-no-provider"] }
+async-recursion = "1.2.0"
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = true
+panic = "unwind"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62.2", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Security_Cryptography", "Win32_System_LibraryLoader", "Win32_UI_Controls", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_WindowsAndMessaging"] }
+
+[dev-dependencies]
+rand = "0.10.5"

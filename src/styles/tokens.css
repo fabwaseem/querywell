@@ -1,0 +1,92 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Copyright (C) 2026 Waseem Anjum */
+
+:root {
+  color-scheme: dark;
+  --ground: #090d13;
+  --surface: #0d121a;
+  --sheet: #101722;
+  --raised: #172130;
+  --hover: #1a2534;
+  --line: #1d2735;
+  --line-strong: #324155;
+  --ink: #dbe3ed;
+  --muted: #97a6b8;
+  --faint: #7e8ea2;
+  --focus: #a9cdf2;
+  --select: rgb(150 188 230 / 0.15);
+  --select-strong: rgb(150 188 230 / 0.28);
+  --danger: #ff8f85;
+  --danger-wash: rgb(255 100 90 / 0.13);
+  --warn: #f0bd5e;
+  --warn-wash: rgb(240 180 70 / 0.14);
+  --good: #7fd3a2;
+  --good-wash: rgb(90 200 140 / 0.12);
+  --type-number: #8cc0e6;
+  --type-date: #d6b981;
+  --type-bool: #e2a3b8;
+  --type-json: #93cdab;
+  --type-other: #a5b1c0;
+  --sql-keyword: #f1f5fa;
+  --sql-string: #93cdab;
+  --sql-comment: #7e8ea2;
+  --shadow: 0 12px 40px rgb(0 0 0 / 0.55), 0 2px 8px rgb(0 0 0 / 0.4);
+  --scrim: rgb(4 7 11 / 0.6);
+
+  --c-red: #ee6055;
+  --c-orange: #ef8a3c;
+  --c-amber: #e5b636;
+  --c-green: #5dba74;
+  --c-teal: #3fb5ae;
+  --c-blue: #5a9ee6;
+  --c-violet: #a58be0;
+  --c-graphite: #8795a6;
+  --on-conn: #0a0e14;
+
+  --ui: "IBM Plex Sans Variable", "Segoe UI", sans-serif;
+  --mono: "Commit Mono", "Cascadia Mono", Consolas, monospace;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ground: #e9eef3;
+  --surface: #f6f8fb;
+  --sheet: #ffffff;
+  --raised: #ffffff;
+  --hover: #e6ecf3;
+  --line: #d8e0e9;
+  --line-strong: #aebccb;
+  --ink: #131c27;
+  --muted: #4b5b6e;
+  --faint: #5f6f82;
+  --focus: #1c5d9c;
+  --select: rgb(28 93 156 / 0.1);
+  --select-strong: rgb(28 93 156 / 0.2);
+  --danger: #b3261e;
+  --danger-wash: rgb(200 40 30 / 0.08);
+  --warn: #855700;
+  --warn-wash: rgb(220 150 0 / 0.14);
+  --good: #17693c;
+  --good-wash: rgb(30 140 80 / 0.1);
+  --type-number: #175a94;
+  --type-date: #7a5512;
+  --type-bool: #96325a;
+  --type-json: #1b6a41;
+  --type-other: #566577;
+  --sql-keyword: #0b1a2b;
+  --sql-string: #1b6a41;
+  --sql-comment: #5f6f82;
+  --shadow: 0 12px 36px rgb(25 40 60 / 0.18), 0 2px 6px rgb(25 40 60 / 0.12);
+  --scrim: rgb(25 38 54 / 0.32);
+
+  --c-red: #cb3a30;
+  --c-orange: #b9570c;
+  --c-amber: #8f6900;
+  --c-green: #2a7a42;
+  --c-teal: #0f7871;
+  --c-blue: #2468b2;
+  --c-violet: #6c4cb8;
+  --c-graphite: #566577;
+  --on-conn: #ffffff;
+}
